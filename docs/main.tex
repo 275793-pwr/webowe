@@ -21,6 +21,7 @@
 \setlength{\emergencystretch}{2em}
 
 \begin{document}
+\shorthandoff{"}% babel (polish) would otherwise treat " as a shorthand
 
 \begin{titlepage}
 \centering
@@ -39,10 +40,10 @@ Wrocław, 2026
 \section{Wstęp}
 Wydajność aplikacji internetowych wpływa na komfort użytkowników, czas oczekiwania na odpowiedź oraz wykorzystanie zasobów serwera. Problemy wydajnościowe mogą być szczególnie widoczne podczas zwiększonego obciążenia lub wykonywania kosztownych operacji.
 
-Celem pracy jest analiza wydajności aplikacji blogowej Slow Blog, opartej na środowisku Node.js i frameworku Express.js, oraz wskazanie możliwości jej optymalizacji. Ocena zostanie przeprowadzona z wykorzystaniem narzędzi Google PageSpeed Insights i GTmetrix oraz wybranych wskaźników wydajności stron internetowych.
+Celem pracy jest analiza wydajności aplikacji blogowej Slow Blog, opartej na środowisku Node.js i frameworku Express.js, oraz wskazanie możliwości jej optymalizacji. Ocenę przeprowadzono z wykorzystaniem narzędzi Google PageSpeed Insights i GTmetrix oraz wybranych wskaźników wydajności stron internetowych.
 
 \section{Opis zastosowanych technologii}
-Analizowana aplikacja Slow Blog jest celowo niezoptymalizowanym blogiem internetowym opartym na środowisku Node.js i frameworku Express.js. Zawiera pięć wpisów dotyczących Wrocławia, zdjęcia z serwisu Pixabay oraz biblioteki Bootstrap, Font Awesome, jQuery i Moment.js. Aplikacja udostępnia pliki statyczne bez kompresji i odpowiednich nagłówków pamięci podręcznej, wykorzystuje duże obrazy oraz film wideo 4K odtwarzany w tle, a także wykonuje dodatkowe żądania API dla poszczególnych wpisów. Po stronie frontendu występują skrypty i style, które mogą zwiększać czas ładowania oraz obciążenie przeglądarki. Aplikacja jest uruchamiana w kontenerach Docker, a jej wydajność zostanie oceniona w celu zidentyfikowania problemów i określenia możliwości optymalizacji.
+Analizowana aplikacja Slow Blog jest celowo niezoptymalizowanym blogiem internetowym opartym na środowisku Node.js i frameworku Express.js. Zawiera pięć wpisów dotyczących Wrocławia, zdjęcia z serwisu Pixabay oraz biblioteki Bootstrap, Font Awesome, jQuery i Moment.js. Aplikacja udostępnia pliki statyczne bez kompresji i odpowiednich nagłówków pamięci podręcznej, wykorzystuje duże obrazy oraz film wideo 4K odtwarzany w tle, a także wykonuje dodatkowe żądania API dla poszczególnych wpisów. Po stronie frontendu występują skrypty i style, które mogą zwiększać czas ładowania oraz obciążenie przeglądarki. Aplikacja jest uruchamiana w kontenerach Docker, a jej wydajność oceniono w celu zidentyfikowania problemów i określenia możliwości optymalizacji.
 
 \subsection{Funkcje systemu oraz jego wejście i wyjście}
 Slow Blog jest jednostronicową aplikacją internetową. Po wejściu na stronę główną użytkownik widzi pasek nawigacji, listę pięciu wpisów o Wrocławiu (zdjęcie, tytuł, data publikacji, treść i odnośnik do źródła zdjęcia), film odtwarzany w tle oraz animowaną stopkę reagującą na ruch kursora. Aplikacja zapisuje też zdarzenia analityczne (np.\ załadowanie strony) oraz dziennik żądań po stronie serwera.
@@ -65,7 +66,7 @@ Slow Blog jest jednostronicową aplikacją internetową. Po wejściu na stronę 
   \item pliki dziennika na serwerze: \texttt{access.log} (każde żądanie) i \texttt{events.log} (zdarzenia analityczne).
 \end{itemize}
 
-Kod źródłowy projektu wraz ze wszystkimi wariantami optymalizacji znajduje się w repozytorium \url{https://github.com/275793-pwr/webowe}. Każdy wariant znajduje się na osobnej gałęzi: \texttt{media-optimizations} i \texttt{yay-media} (media), \texttt{opt-b-network} (sieć i serwer) oraz \texttt{opt-c-frontend} (frontend).
+Kod źródłowy projektu wraz ze wszystkimi wariantami optymalizacji znajduje się w repozytorium \url{https://github.com/275793-pwr/webowe}. Każdy wariant znajduje się na osobnej gałęzi: \texttt{media-optimizations} i \texttt{yay-media} (media), \texttt{opt-b-network} (sieć i serwer) oraz \texttt{opt-c-frontend} (frontend), a wersja łączna na gałęzi \texttt{main}.
 
 \section{Lista przypadków użycia}
 Aplikacja ma jednego aktora -- \textbf{czytelnika bloga}, który korzysta ze strony za pomocą przeglądarki na komputerze lub telefonie. Pośrednim aktorem jest \textbf{serwer aplikacji}, który obsługuje żądania i zapisuje dzienniki.
@@ -93,13 +94,13 @@ PU8 & Rejestracja zdarzenia analitycznego & Po załadowaniu strony skrypt analit
 \section{Narzędzia analizy wydajności}
 
 \subsection{Google PageSpeed Insights}
-Google PageSpeed Insights jest narzędziem służącym do analizy wydajności stron internetowych na urządzeniach mobilnych i komputerach. Wykorzystuje dane laboratoryjne oraz, jeśli są dostępne, dane dotyczące rzeczywistych użytkowników. Umożliwia ocenę wskaźników Core Web Vitals i identyfikację elementów wymagających optymalizacji. W ramach pracy narzędzie zostanie wykorzystane do oceny szybkości ładowania strony, jej responsywności oraz stabilności wizualnej.[1]
+Google PageSpeed Insights jest narzędziem służącym do analizy wydajności stron internetowych na urządzeniach mobilnych i komputerach. Wykorzystuje dane laboratoryjne oraz, jeśli są dostępne, dane dotyczące rzeczywistych użytkowników. Umożliwia ocenę wskaźników Core Web Vitals i identyfikację elementów wymagających optymalizacji. W ramach pracy narzędzie wykorzystano do oceny szybkości ładowania strony, jej responsywności oraz stabilności wizualnej.[1]
 
 \subsection{GTmetrix}
-GTmetrix jest narzędziem do analizy wydajności stron internetowych, które przedstawia szczegółowe informacje o procesie ich ładowania. Umożliwia analizę czasu ładowania, rozmiaru strony oraz liczby wykonywanych żądań. Udostępnia również raporty i wizualizacje pomagające zidentyfikować zasoby wpływające na wydajność. Wyniki GTmetrix zostaną wykorzystane jako uzupełnienie analizy przeprowadzonej za pomocą Google PageSpeed Insights.[2]
+GTmetrix jest narzędziem do analizy wydajności stron internetowych, które przedstawia szczegółowe informacje o procesie ich ładowania. Umożliwia analizę czasu ładowania, rozmiaru strony oraz liczby wykonywanych żądań. Udostępnia również raporty i wizualizacje pomagające zidentyfikować zasoby wpływające na wydajność. Wyniki GTmetrix wykorzystano jako uzupełnienie analizy przeprowadzonej za pomocą Google PageSpeed Insights.[2]
 
 \section{Metryki wykorzystywane w analizie}
-W analizie wydajności strony internetowej wykorzystanych zostanie pięć wskaźników, które pozwolą ocenić szybkość ładowania, responsywność oraz stabilność wizualną strony.
+W analizie wydajności strony internetowej wykorzystano pięć wskaźników, które pozwalają ocenić szybkość ładowania, responsywność oraz stabilność wizualną strony.
 
 \begin{enumerate}
   \item \textbf{Largest Contentful Paint (LCP)} – mierzy czas potrzebny do wyświetlenia największego elementu treści widocznego w obszarze strony. Wynik nieprzekraczający 2,5 sekundy jest uznawany za dobry.
@@ -109,7 +110,7 @@ W analizie wydajności strony internetowej wykorzystanych zostanie pięć wskaź
   \item \textbf{Speed Index (SI)} – określa, jak szybko widoczna część strony zostaje wizualnie wypełniona podczas ładowania. Niższa wartość oznacza szybsze wyświetlanie zawartości strony.
 \end{enumerate}
 
-Pomiary zostaną wykonane za pomocą Google PageSpeed Insights i GTmetrix. Zebrane dane posłużą do wskazania obszarów wymagających optymalizacji oraz oceny wydajności strony.
+Pomiary wykonano za pomocą Google PageSpeed Insights i GTmetrix. Zebrane dane posłużyły do wskazania obszarów wymagających optymalizacji oraz oceny wydajności strony.
 
 \section{Testy wydajności}
 
@@ -207,10 +208,10 @@ TTFB [ms]                & —     & 370   & 241   & \\
 \caption{Wyniki pomiarów stanu wyjściowego (2 listopada 2026)}
 \end{table}
 
-Wyniki trzech narzędzi różnią się, np. wynik wydajności to 58 w PSI (mobile), 61 w Lighthouse (desktop) i 39 w GTmetrix. Lighthouse lokalnie i PSI używają tej samej wersji 13.6.0, ale różnią się trybem urządzenia, a GTmetrix używa Lighthouse 12.6.1 i serwera w Londynie. Wyniki mobile i desktop nie są więc bezpośrednio porównywalne między sobą. Zamiast INP, którego żadne z narzędzi nie podało w pomiarze laboratoryjnym, w pracy używamy TBT, czyli laboratoryjnego zamiennika responsywności. Rozmiar strony różni się między narzędziami (26,6 MB w Lighthouse desktop i 24,1 MB w GTmetrix). Prawdopodobnie wynika to z innej emulacji urządzenia i innego sposobu liczenia rozmiaru, więc tej wartości nie porównujemy między narzędziami.
+Wyniki trzech narzędzi różnią się, np. wynik wydajności to 58 w PSI (mobile), 61 w Lighthouse (desktop) i 39 w GTmetrix. Lighthouse lokalnie i PSI używają tej samej wersji 13.6.0, ale różnią się trybem urządzenia, a GTmetrix używa Lighthouse 12.6.1 i serwera w Londynie. Wyniki mobile i desktop nie są więc bezpośrednio porównywalne między sobą. Zamiast INP, którego żadne z narzędzi nie podało w pomiarze laboratoryjnym, w pracy używamy TBT, czyli laboratoryjnego zamiennika responsywności.
 
 \subsubsection{Wnioski ze stanu wyjściowego}
-Stan wyjściowy wykazuje najsłabsze wyniki w LCP (11,9 s w GTmetrix w widoku desktopowym, 9,8 s w PSI mobile) oraz w Speed Index (7,3 s i 7,7 s). Na desktopie LCP mieści się w normie (1,9 s), a FCP wynosi 0,9 s. Główne przyczyny według raportów:
+Stan wyjściowy wykazuje najsłabsze wyniki w LCP (11,9 s w GTmetrix w widoku desktopowym, 9,8 s w PSI mobile) oraz w Speed Index (7,3 s i 7,7 s). W Lighthouse desktop LCP mieści się w normie (1,9 s), a FCP wynosi 0,9 s. Główne przyczyny według raportów:
 \begin{itemize}
   \item \textbf{Wideo:} plik \texttt{1.webm} (ok.\ 549\,MiB) odtwarzany w tle. Podczas testu pobrano tylko jego część (10,7\,MB), a w wodospadzie GTmetrix pobieranie nie zakończyło się (niekompletne po 19,2\,s).
   \item \textbf{Obrazy:} pięć plików JPG o łącznym rozmiarze 13,1 MB (największy 4,11 MB). Możliwa oszczędność to 12,9 MB z poprawnego doboru rozmiarów, 941 KB z kodowania oraz 4,40 MB z zastosowania formatów nowej generacji.
@@ -225,7 +226,7 @@ Czas odpowiedzi serwera jest niski (TTFB 241 ms w GTmetrix, 370 ms w Lighthouse)
 
 W pierwotnej wersji serwisu zdjęcia do wpisów były ładowane w oryginalnej postaci
 (wielomegapikselowe pliki JPEG), a tło strony stanowił film \texttt{1.webm}
-o rozmiarze ok.\ 549\,MiB - był to plik 4k bezpośrednio pobrany z platformy YouTube i nieobrobiony. Tak duże pliki dominowały nad resztą zasobów
+o rozmiarze ok.\ 549\,MiB -- był to plik 4K bezpośrednio pobrany z platformy YouTube i nieobrobiony. Tak duże pliki dominowały nad resztą zasobów
 (HTML, CSS, JavaScript), wydłużały czas ładowania strony i zużywały transfer
 użytkowników oraz serwera. Podczas optymalizacji film przeskalowano, rozmyto i silnie
 skompresowano kodekiem VP9, a zdjęcia zmniejszono i zamieniono z JPEG na WebP.
@@ -583,9 +584,9 @@ Fully Loaded [s]         & —         & —         & $-$5,3  \\
 
 \subsubsection{Wnioski}
 
-Optymalizacja sieci poprawiła wynik wydajności we wszystkich narzędziach: z 70 do 80 w PSI mobile, z 60 do 76 w Lighthouse desktop i z 35 do 65 w GTmetrix. Liczba żądań spadła z 26 do 21, ponieważ pięć osobnych żądań \texttt{/api/posts/1}--\texttt{5} zastąpiono jednym. Największą zmianę widać w GTmetrix: FCP spadł z 6,6\,s do 1,0\,s, LCP z 8,1\,s do 2,6\,s, a pełne załadowanie z 9,8\,s do 4,5\,s. Wynika to z kompresji: duże biblioteki (\texttt{bootstrap.css}, \texttt{jquery.js}, \texttt{moment.js}) przesyłane są w kilkukrotnie mniejszej postaci (np.\ GTmetrix: 7,44\,MB nieskompresowane wobec 6,57\,MB przesłanych), więc blokujące renderowanie pliki w \texttt{<head>} docierają szybciej. W Lighthouse desktop Speed Index spadł z 12,2\,s do 1,5\,s, jednak wartość referencyjna była prawdopodobnie zawyżona, więc tę różnicę należy traktować ostrożnie.
+Optymalizacja sieci poprawiła wynik wydajności we wszystkich narzędziach: z 70 do 80 w PSI mobile, z 60 do 76 w Lighthouse desktop i z 35 do 65 w GTmetrix. Liczba żądań spadła z 26 do 21, ponieważ pięć żądań \texttt{/api/posts/1}--\texttt{5} stało się zbędnych: lista wpisów zawiera teraz pełne dane. Największą zmianę widać w GTmetrix: FCP spadł z 6,6\,s do 1,0\,s, LCP z 8,1\,s do 2,6\,s, a pełne załadowanie z 9,8\,s do 4,5\,s. Wynika to głównie z kompresji plików tekstowych (GTmetrix: 7,44\,MB danych po rozpakowaniu wobec 6,57\,MB przesłanych), dzięki której blokujące renderowanie pliki w \texttt{<head>} docierają szybciej. W Lighthouse desktop Speed Index spadł z 12,2\,s do 1,5\,s, jednak wartość referencyjna była prawdopodobnie zawyżona, więc tę różnicę należy traktować ostrożnie.
 
-Optymalizacja nie rozwiązuje wszystkich problemów. W PSI mobile LCP prawie się nie zmienił (3,4\,s wobec 3,3\,s), ponieważ nadal dominuje pobieranie zdjęć i blokujące renderowanie skrypty (szacowana oszczędność 1,9\,s). Nieużywany JavaScript (104\,KiB) i CSS (56\,KiB) nadal jest pobierany, tylko w skompresowanej postaci. CLS w Lighthouse desktop pozostał na poziomie 0,533, a zdjęcia nadal nie mają atrybutów \texttt{width} i \texttt{height}. Rozmiar strony w Lighthouse desktop wzrósł do 6,04\,MB, ale wynika to z pobrania większej części filmu w tle, a nie ze zmiany kodu. Zalety pamięci podręcznej (powtórna wizyta) nie są widoczne w tych pomiarach, ponieważ wszystkie narzędzia mierzą pierwsze wejście na stronę.
+Optymalizacja nie rozwiązuje wszystkich problemów. W PSI mobile LCP prawie się nie zmienił (z 3,4\,s do 3,3\,s), ponieważ nadal dominuje pobieranie zdjęć i blokujące renderowanie skrypty (szacowana oszczędność 1,9\,s). Nieużywany JavaScript (104\,KiB) i CSS (56\,KiB) nadal jest pobierany, tylko w skompresowanej postaci. CLS w Lighthouse desktop pozostał na poziomie 0,533, a zdjęcia nadal nie mają atrybutów \texttt{width} i \texttt{height}. Rozmiar strony w Lighthouse desktop wzrósł do 6,04\,MB, ale wynika to z pobrania większej części filmu w tle, a nie ze zmiany kodu. Zalety pamięci podręcznej (powtórna wizyta) nie są widoczne w tych pomiarach, ponieważ wszystkie narzędzia mierzą pierwsze wejście na stronę.
 
 % ============================================================
 \subsection{Optymalizacja 3: frontend}
@@ -704,8 +705,8 @@ Optymalizacja frontendu dała największą poprawę metryk związanych z pierwsz
 
 W PSI mobile wynik wzrósł tylko o 4 punkty (z 70 do 74), mimo dużej poprawy FCP i LCP. Przyczyną są dwie metryki, które się pogorszyły:
 \begin{itemize}
-  \item \textbf{CLS} wzrósł z 0,295 do 0,981 w PSI mobile i z 0,533 do 0,641 w Lighthouse desktop. Strona rysuje się teraz wcześniej, zanim wpisy zostaną pobrane, więc karty ze zdjęciami (nadal bez atrybutów \texttt{width} i \texttt{height}) pojawiają się na już widocznej stronie i przesuwają stopkę oraz pozostałe elementy. Przed optymalizacją większa część tych przesunięć odbywała się przed pierwszym wyświetleniem.
-  \item \textbf{TBT} wzrósł z 0 do 114\,ms w PSI mobile i 148\,ms w GTmetrix, a TTI w PSI mobile wydłużył się do 6,4\,s. W raporcie GTmetrix występuje jedno długie zadanie. Skrypt analityczny jest teraz ładowany po zdarzeniu \texttt{load}, ale nadal wysyła zdarzenia synchronicznym XHR, który blokuje wątek główny, a ładowanie to trafia w okno pomiaru TBT. Wartości TBT nadal mieszczą się w progu dobrego wyniku (200\,ms).
+  \item \textbf{CLS} wzrósł z 0,295 do 0,981 w PSI mobile i z 0,533 do 0,641 w Lighthouse desktop. Strona rysuje się teraz wcześniej, zanim wpisy zostaną pobrane, więc karty ze zdjęciami (nadal bez atrybutów \texttt{width} i \texttt{height}) pojawiają się na już widocznej stronie i przesuwają stopkę oraz pozostałe elementy. Przed optymalizacją prawdopodobnie większa część tych przesunięć odbywała się przed pierwszym wyświetleniem.
+  \item \textbf{TBT} wzrósł z 0 do 114\,ms w PSI mobile i 148\,ms w GTmetrix, a TTI w PSI mobile wydłużył się do 6,4\,s. W raporcie GTmetrix występuje jedno długie zadanie. Skrypt analityczny jest teraz ładowany po zdarzeniu \texttt{load}, ale nadal wysyła zdarzenia synchronicznym XHR, który blokuje wątek główny, a ładowanie to prawdopodobnie trafia w okno pomiaru TBT. Wartości TBT nadal mieszczą się w progu dobrego wyniku (200\,ms).
 \end{itemize}
 Pozostałe problemy, takie jak żądania N+1, brak kompresji i pamięci podręcznej oraz brak wymiarów zdjęć, nie należą do zakresu tej optymalizacji. Rozmiar strony w Lighthouse desktop i GTmetrix zależy głównie od pobranej części filmu w tle, dlatego nie odzwierciedla usunięcia bibliotek; w PSI mobile, gdzie część filmu była podobna, rozmiar spadł z 2,30\,MB do 1,93\,MB.
 
@@ -826,11 +827,11 @@ Celem pracy była analiza wydajności celowo niezoptymalizowanej aplikacji Slow 
 Najważniejsze wnioski:
 \begin{itemize}
   \item \textbf{Media były głównym problemem.} Strona w stanie wyjściowym ważyła ok.\ 24--27\,MB, z czego prawie całość stanowiły zdjęcia i film w tle. Ich przetworzenie zmniejszyło rozmiar mediów o 99,5\%, LCP w PSI mobile z 9,8\,s do 3,3\,s, a wynik wydajności z 58 do 82. Była to najprostsza i najbardziej opłacalna zmiana.
-  \item \textbf{Optymalizacja sieci} wyraźnie poprawiła wyniki w GTmetrix (wynik z 35 do 65, FCP z 6,6\,s do 1,0\,s), głównie dzięki kompresji dużych plików tekstowych i usunięciu 5 żądań API, choć optymalizacja frontendu dała tam jeszcze większy zysk (69, FCP 0,5\,s). W PSI mobile dała najwyższy wynik spośród optymalizacji zmierzonych 15 listopada (80) i jako jedyna poprawiła wszystkie metryki bez pogorszenia żadnej. Jej zalety dla powtórnych wizyt (pamięć podręczna) nie są widoczne w pomiarach pierwszego wejścia.
-  \item \textbf{Optymalizacja frontendu} dała najlepsze FCP i LCP we wszystkich narzędziach (LCP 0,6--1,6\,s) i najmniejszą liczbę żądań (17). Pokazała jednak, że szybsze pierwsze wyświetlenie może pogorszyć CLS, jeśli elementy dodawane później nie mają zarezerwowanego miejsca. Wzrósł też TBT, ponieważ w tym wariancie pozostał synchroniczny XHR.
-  \item \textbf{Połączenie optymalizacji} dało 99 punktów w PSI mobile (58 w stanie wyjściowym), LCP 0,9\,s w PSI mobile i 0,4\,s w Lighthouse desktop, TBT 0\,ms oraz tylko 12 żądań zamiast 26. Nie było jednak najlepsze pod każdym względem: optymalizacja frontendu miała niższy Speed Index w PSI mobile (2,6\,s wobec 3,6\,s) oraz lepsze FCP, LCP i wynik w GTmetrix. Efekty poszczególnych optymalizacji się zsumowały, a połączenie \texttt{sendBeacon} z opóźnionym ładowaniem analityki usunęło wzrost TBT z optymalizacji 3.
-  \item \textbf{CLS} jest jedyną metryką, która nie poprawiła się konsekwentnie. Na telefonie w konfiguracji łącznej wynosi 0, ale na desktopie wzrósł do 1,276 w Lighthouse (0,57 w GTmetrix), ponieważ strona jest rysowana, zanim zostaną pobrane wpisy, a zdjęcia nie mają jawnych wymiarów. Wymaga to osobnej zmiany: dodania atrybutów \texttt{width} i \texttt{height} (lub \texttt{aspect-ratio}) do zdjęć oraz rezerwowania miejsca na listę wpisów przed jej pobraniem.
-  \item \textbf{Backend nie był wąskim gardłem.} TTFB we wszystkich pomiarach wynosił 198--652\,ms i zależał głównie od tunelu Cloudflare, a nie od kodu serwera.
+  \item \textbf{Optymalizacja sieci} wyraźnie poprawiła wyniki w GTmetrix (wynik z 35 do 65, FCP z 6,6\,s do 1,0\,s), głównie dzięki kompresji dużych plików tekstowych i usunięciu 5 żądań API, choć optymalizacja frontendu dała tam jeszcze większy zysk (69, FCP 0,5\,s). W PSI mobile dała wyższy wynik niż optymalizacja frontendu (80 wobec 74) i w przeciwieństwie do niej nie pogorszyła żadnej metryki. Jej zalety dla powtórnych wizyt (pamięć podręczna) nie są widoczne w pomiarach pierwszego wejścia.
+  \item \textbf{Optymalizacja frontendu} dała najlepsze FCP i LCP spośród pojedynczych optymalizacji (LCP 0,6--1,6\,s) i najmniejszą liczbę żądań wśród nich (17). Pokazała jednak, że szybsze pierwsze wyświetlenie może pogorszyć CLS, jeśli elementy dodawane później nie mają zarezerwowanego miejsca. Wzrósł też TBT, ponieważ w tym wariancie pozostał synchroniczny XHR.
+  \item \textbf{Połączenie optymalizacji} dało 99 punktów w PSI mobile (58 w stanie wyjściowym), LCP 0,9\,s w PSI mobile i 0,4\,s w Lighthouse desktop, TBT 0\,ms oraz tylko 12 żądań zamiast 26. Nie było jednak najlepsze pod każdym względem: optymalizacja frontendu miała niższy Speed Index w PSI mobile (2,6\,s wobec 3,6\,s) oraz lepsze FCP, LCP i wynik w GTmetrix. Efekty poszczególnych optymalizacji w dużej mierze się zsumowały, a połączenie \texttt{sendBeacon} z opóźnionym ładowaniem analityki usunęło wzrost TBT z optymalizacji 3.
+  \item \textbf{CLS} pozostaje największym nierozwiązanym problemem. Na telefonie w konfiguracji łącznej wynosi 0, ale na desktopie wzrósł do 1,276 w Lighthouse (0,57 w GTmetrix), ponieważ strona jest rysowana, zanim zostaną pobrane wpisy, a zdjęcia nie mają jawnych wymiarów. Wymaga to osobnej zmiany: dodania atrybutów \texttt{width} i \texttt{height} (lub \texttt{aspect-ratio}) do zdjęć oraz rezerwowania miejsca na listę wpisów przed jej pobraniem.
+  \item \textbf{Backend nie był wąskim gardłem.} TTFB w pomiarach Lighthouse desktop i GTmetrix wynosił 198--652\,ms i prawdopodobnie zależał głównie od tunelu Cloudflare, a nie od kodu serwera.
 \end{itemize}
 
 Wyniki różnych narzędzi znacząco się różnią (np.\ wynik wydajności wariantu referencyjnego: 70 w PSI mobile, 60 w Lighthouse desktop i 35 w GTmetrix), dlatego porównywano je tylko w obrębie tego samego narzędzia. Ograniczeniem pracy jest wykonanie jednego pomiaru na wariant, co przy publicznym tunelu powoduje znaczną zmienność wyników (np.\ Speed Index 12,2\,s w referencyjnym pomiarze Lighthouse desktop). Dokładniejsza ocena wymagałaby kilku pomiarów na wariant i podania mediany. Konfigurację łączną zmierzono w innym dniu niż pozostałe warianty, a w GTmetrix z innej lokalizacji serwera testowego (Seattle zamiast Londynu), więc porównanie z nią jest przybliżone. Kolejnym krokiem powinna być poprawa CLS i ponowny pomiar wszystkich wariantów w jednej sesji, z kilkoma powtórzeniami na wariant.
