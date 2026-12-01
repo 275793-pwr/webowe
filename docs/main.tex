@@ -41,13 +41,13 @@ Wrocław, 2026
 \section{Wstęp}
 Wydajność aplikacji internetowych wpływa na komfort użytkowników, czas oczekiwania na odpowiedź oraz wykorzystanie zasobów serwera. Problemy wydajnościowe mogą być szczególnie widoczne podczas zwiększonego obciążenia lub wykonywania kosztownych operacji.
 
-Celem pracy jest analiza wydajności aplikacji blogowej Slow Blog, opartej na środowisku Node.js i frameworku Express.js, oraz wskazanie możliwości jej optymalizacji. Ocenę przeprowadzono z wykorzystaniem narzędzi Google PageSpeed Insights i GTmetrix oraz wybranych wskaźników wydajności stron internetowych.
+Celem pracy jest analiza wydajności aplikacji blogowej "Wrocław bez tajemnic", opartej na środowisku Node.js i frameworku Express.js, oraz wskazanie możliwości jej optymalizacji. Ocenę przeprowadzono z wykorzystaniem narzędzi Google PageSpeed Insights i GTmetrix oraz wybranych wskaźników wydajności stron internetowych.
 
 \section{Opis zastosowanych technologii}
-Analizowana aplikacja Slow Blog jest celowo niezoptymalizowanym blogiem internetowym opartym na środowisku Node.js i frameworku Express.js. Zawiera pięć wpisów dotyczących Wrocławia, zdjęcia z serwisu Pixabay oraz biblioteki Bootstrap, Font Awesome, jQuery i Moment.js. Aplikacja udostępnia pliki statyczne bez kompresji i odpowiednich nagłówków pamięci podręcznej, wykorzystuje duże obrazy oraz film wideo 4K odtwarzany w tle, a także wykonuje dodatkowe żądania API dla poszczególnych wpisów. Po stronie frontendu występują skrypty i style, które mogą zwiększać czas ładowania oraz obciążenie przeglądarki. Aplikacja jest uruchamiana w kontenerach Docker, a jej wydajność oceniono w celu zidentyfikowania problemów i określenia możliwości optymalizacji.
+Analizowana aplikacja "Wrocław bez tajemnic" jest celowo niezoptymalizowanym blogiem internetowym opartym na środowisku Node.js i frameworku Express.js. Zawiera pięć wpisów dotyczących Wrocławia, zdjęcia z serwisu Pixabay oraz biblioteki Bootstrap, Font Awesome, jQuery i Moment.js. Aplikacja udostępnia pliki statyczne bez kompresji i odpowiednich nagłówków pamięci podręcznej, wykorzystuje duże obrazy oraz film wideo 4K odtwarzany w tle, a także wykonuje dodatkowe żądania API dla poszczególnych wpisów. Po stronie frontendu występują skrypty i style, które mogą zwiększać czas ładowania oraz obciążenie przeglądarki. Aplikacja jest uruchamiana w kontenerach Docker, a jej wydajność oceniono w celu zidentyfikowania problemów i określenia możliwości optymalizacji.
 
 \subsection{Funkcje systemu oraz jego wejście i wyjście}
-Slow Blog jest jednostronicową aplikacją internetową. Po wejściu na stronę główną użytkownik widzi pasek nawigacji, listę pięciu wpisów o Wrocławiu (zdjęcie, tytuł, data publikacji, treść i odnośnik do źródła zdjęcia), film odtwarzany w tle oraz animowaną stopkę reagującą na ruch kursora. Aplikacja zapisuje też zdarzenia analityczne (np.\ załadowanie strony) oraz dziennik żądań po stronie serwera.
+"Wrocław bez tajemnic" jest jednostronicową aplikacją internetową. Po wejściu na stronę główną użytkownik widzi pasek nawigacji, listę pięciu wpisów o Wrocławiu (zdjęcie, tytuł, data publikacji, treść i odnośnik do źródła zdjęcia), film odtwarzany w tle oraz animowaną stopkę reagującą na ruch kursora. Aplikacja zapisuje też zdarzenia analityczne (np.\ załadowanie strony) oraz dziennik żądań po stronie serwera.
 
 \textbf{Wejście systemu} stanowią żądania HTTP wysyłane przez przeglądarkę użytkownika:
 \begin{itemize}
@@ -89,7 +89,7 @@ PU7 & Interakcja ze stopką & Czytelnik przesuwa kursor nad stopką; poświata t
 PU8 & Rejestracja zdarzenia analitycznego & Po załadowaniu strony skrypt analityczny wysyła zdarzenie \texttt{page\_load} do \texttt{/api/track}, a serwer zapisuje je w \texttt{events.log}. Przypadek nie wymaga działania czytelnika. \\
 \bottomrule
 \end{tabular}}
-\caption{Przypadki użycia aplikacji Slow Blog}
+\caption{Przypadki użycia aplikacji "Wrocław bez tajemnic"}
 \end{tablehere}
 
 \section{Narzędzia analizy wydajności}
@@ -164,7 +164,7 @@ Kroki optymalizacji i zmieniane parametry:
 
 \subsection{Stan wyjściowy (bez optymalizacji)}
 \subsubsection{Opis stanu wyjściowego}
-Pomiar przeprowadzono na wersji Slow Blog bez wprowadzonych optymalizacji. Strona składa się z 26 żądań HTTP o łącznym rozmiarze 24,1 MB w GTmetrix (w Lighthouse desktop 26,6 MB; różnica prawdopodobnie wynika z innej emulacji urządzenia i sposobu liczenia rozmiaru, dlatego rozmiarów nie porównujemy między narzędziami). Największą część stanowią obrazy (13,1 MB, 5 plików) oraz wideo w tle (pobrana część: 10,7 MB, 1 plik). Rozkład zasobów według typu przedstawia tabela \ref{tab:zasoby}.
+Pomiar przeprowadzono na wersji "Wrocław bez tajemnic" bez wprowadzonych optymalizacji. Strona składa się z 26 żądań HTTP o łącznym rozmiarze 24,1 MB w GTmetrix (w Lighthouse desktop 26,6 MB; różnica prawdopodobnie wynika z innej emulacji urządzenia i sposobu liczenia rozmiaru, dlatego rozmiarów nie porównujemy między narzędziami). Największą część stanowią obrazy (13,1 MB, 5 plików) oraz wideo w tle (pobrana część: 10,7 MB, 1 plik). Rozkład zasobów według typu przedstawia tabela \ref{tab:zasoby}.
 
 \begin{tablehere}
 \centering
@@ -824,7 +824,7 @@ Optymalizacje 1 + 2 + 3$^{*}$ & 1,7 & 0 & 0,57 & 0,9 & —   & 67 \\
 \end{tablehere}
 
 \section{Podsumowanie i wnioski}
-Celem pracy była analiza wydajności celowo niezoptymalizowanej aplikacji Slow Blog i ocena trzech grup optymalizacji: mediów, sieci i serwera oraz frontendu, a także ich połączenia. Pomiary wykonano narzędziami Google PageSpeed Insights, Lighthouse oraz GTmetrix.
+Celem pracy była analiza wydajności celowo niezoptymalizowanej aplikacji "Wrocław bez tajemnic" i ocena trzech grup optymalizacji: mediów, sieci i serwera oraz frontendu, a także ich połączenia. Pomiary wykonano narzędziami Google PageSpeed Insights, Lighthouse oraz GTmetrix.
 
 Najważniejsze wnioski:
 \begin{itemize}
@@ -842,7 +842,7 @@ Wyniki różnych narzędzi znacząco się różnią (np.\ wynik wydajności wari
 \begin{enumerate}
   \item Google PageSpeed Insights – narzędzie do analizy wydajności stron internetowych. \url{https://pagespeed.web.dev/}
   \item GTmetrix – narzędzie do testowania i analizy wydajności stron internetowych. \url{https://gtmetrix.com/}
-  \item Repozytorium projektu Slow Blog. \url{https://github.com/275793-pwr/webowe}
+  \item Repozytorium projektu "Wrocław bez tajemnic". \url{https://github.com/275793-pwr/webowe}
 \end{enumerate}
 
 \end{document}
