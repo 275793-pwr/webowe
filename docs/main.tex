@@ -4,6 +4,7 @@
 \usepackage[polish]{babel}
 \usepackage[a4paper,margin=2.5cm]{geometry}
 \usepackage{booktabs}
+\usepackage{array}
 \usepackage{graphicx}
 \usepackage[hidelinks]{hyperref}
 \usepackage{parskip}
@@ -74,7 +75,7 @@ Aplikacja ma jednego aktora -- \textbf{czytelnika bloga}, który korzysta ze str
 \begin{tablehere}
 \centering
 {\small
-\begin{tabular}{l p{3.6cm} p{8.4cm}}
+\begin{tabular}{l >{\raggedright\arraybackslash}p{3.6cm} p{8.4cm}}
 \toprule
 \textbf{Nr} & \textbf{Przypadek użycia} & \textbf{Przebieg} \\
 \midrule
@@ -122,7 +123,7 @@ Aplikacja uruchomiona lokalnie na komputerze z systemem Windows 10 (wersja 10.0.
 Aplikacja była udostępniana publicznie przez tymczasowy tunel Cloudflare w domenie \texttt{trycloudflare.com}; każdy wariant miał własny adres tunelu. Pomiary wykonano trzema narzędziami:
 \begin{itemize}
   \item Google PageSpeed Insights (Lighthouse 13.6.0), strategia mobilna;
-  \item Lighthouse uruchomiony lokalnie (CLI 13.6.0, Chrome 156.0.0.0), tryb desktop (\texttt{--preset=desktop});
+  \item Lighthouse uruchomiony lokalnie (CLI 13.6.0, Chrome 156.0.0.0), tryb desktop (\texttt{-{}-preset=desktop});
   \item GTmetrix (Lighthouse 12.6.1, Chrome 154.0.0.0), serwer testowy w Londynie.
 \end{itemize}
 Stan wyjściowy i optymalizację mediów zmierzono 2--3 listopada 2026. Nowy pomiar referencyjny oraz optymalizacje sieci i frontendu zmierzono 15 listopada 2026 w ciągu około półtorej godziny (13:27--14:55 czasu lokalnego), aby ograniczyć wpływ zmiennych warunków sieciowych. Konfigurację łączną zmierzono 16 listopada 2026 (szczegóły w podrozdziale \ref{sec:laczna}). Każdy pomiar wykonano jeden raz. Limit czasu GTmetrix wynosi 2 minuty na cały test; wszystkie pomiary zakończyły się poprawnie.
@@ -165,8 +166,9 @@ Kroki optymalizacji i zmieniane parametry:
 \subsubsection{Opis stanu wyjściowego}
 Pomiar przeprowadzono na wersji Slow Blog bez wprowadzonych optymalizacji. Strona składa się z 26 żądań HTTP o łącznym rozmiarze 24,1 MB w GTmetrix (w Lighthouse desktop 26,6 MB; różnica prawdopodobnie wynika z innej emulacji urządzenia i sposobu liczenia rozmiaru, dlatego rozmiarów nie porównujemy między narzędziami). Największą część stanowią obrazy (13,1 MB, 5 plików) oraz wideo w tle (pobrana część: 10,7 MB, 1 plik). Rozkład zasobów według typu przedstawia tabela \ref{tab:zasoby}.
 
-\begin{table}[h]
+\begin{tablehere}
 \centering
+{\small\resizebox{\textwidth}{!}{%
 \begin{tabular}{l c c c}
 \toprule
 \textbf{Typ zasobu} & \textbf{Liczba żądań} & \textbf{Udział w żądaniach} & \textbf{Rozmiar} \\
@@ -179,16 +181,16 @@ Czcionki & 2 & 7,7\% & ok. 0,14 MB \\
 HTML & 1 & 3,8\% & 1,34 KB \\
 Inne (żądania API, favicon, śledzenie) & 8 & 30,8\% & poniżej 0,01 MB \\
 \bottomrule
-\end{tabular}
+\end{tabular}}}
 \caption{Rozkład zasobów strony w stanie wyjściowym (GTmetrix)}
 \label{tab:zasoby}
-\end{table}
+\end{tablehere}
 
 \subsubsection{Wyniki pomiarów}
-\begin{table}[h]
+\begin{tablehere}
 \centering
 {\small\resizebox{\textwidth}{!}{%
-\begin{tabular}{l c c c p{4.2cm}}
+\begin{tabular}{l c c c >{\raggedright\arraybackslash}p{4.2cm}}
 \toprule
 \textbf{Metryka} & \textbf{PSI mobile} & \textbf{Lighthouse desktop} & \textbf{GTmetrix} & \textbf{Uwagi} \\
 \midrule
@@ -206,7 +208,7 @@ TTFB [ms]                & —     & 370   & 241   & \\
 \bottomrule
 \end{tabular}}}
 \caption{Wyniki pomiarów stanu wyjściowego (2 listopada 2026)}
-\end{table}
+\end{tablehere}
 
 Wyniki trzech narzędzi różnią się, np. wynik wydajności to 58 w PSI (mobile), 61 w Lighthouse (desktop) i 39 w GTmetrix. Lighthouse lokalnie i PSI używają tej samej wersji 13.6.0, ale różnią się trybem urządzenia, a GTmetrix używa Lighthouse 12.6.1 i serwera w Londynie. Wyniki mobile i desktop nie są więc bezpośrednio porównywalne między sobą. Zamiast INP, którego żadne z narzędzi nie podało w pomiarze laboratoryjnym, w pracy używamy TBT, czyli laboratoryjnego zamiennika responsywności.
 
@@ -460,7 +462,7 @@ Wprowadzone zmiany (gałąź \texttt{opt-b-network}):
   \item zdarzenia wysyłane przez \texttt{navigator.sendBeacon} (z \texttt{fetch}
     z \texttt{keepalive} jako zapasowym rozwiązaniem) zamiast synchronicznego XHR,
   \item obraz Dockera: \texttt{node:20-alpine}, instalacja zależności
-    (\texttt{npm ci --omit=dev}) przed skopiowaniem kodu oraz \texttt{HEALTHCHECK}.
+    (\texttt{npm ci -{}-omit=dev}) przed skopiowaniem kodu oraz \texttt{HEALTHCHECK}.
 \end{itemize}
 
 \subsubsection{Konfiguracja i parametry}
